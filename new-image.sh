@@ -251,9 +251,6 @@ run_safe_script "https://raw.githubusercontent.com/anow2008/BissPro-Smart/main/i
 step "Installing AJPanel"
 run_safe_script "https://raw.githubusercontent.com/biko-73/AjPanel/main/installer.sh"
 
-step "Installing SmartAddons Panel"
-run_safe_script "https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/SmartAddonspanel/smart-Panel.sh"
-
 step "Installing CiefpsettingsPanel"
 run_safe_script "https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh"
 
