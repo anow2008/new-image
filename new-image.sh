@@ -8,7 +8,7 @@
 ORIG_PATH="$PATH"
 export ORIG_PATH
 FAKEBIN="/tmp/fakebin"
-TOTAL=24
+TOTAL=20
 STEP=0
 
 step() {
@@ -209,7 +209,7 @@ fi
 step "Installing Channels and Bouquets"
 CH_TMP="/tmp/ch_extract"
 rm -rf "$CH_TMP" && mkdir -p "$CH_TMP"
-if dl "https://raw.githubusercontent.com/anow2008/channels/main/channels.tar.gz" /tmp/channels.tar.gz \
+if dl "https://raw.githubusercontent.com/anow2008/channels/main/22channels.tar.gz" /tmp/channels.tar.gz \
    && tar -xzf /tmp/channels.tar.gz -C "$CH_TMP" \
    && [ -d "$CH_TMP/etc/enigma2" ]; then
     rm -rf /etc/enigma2/userbouquet.*
@@ -224,6 +224,9 @@ rm -rf /tmp/channels.tar.gz "$CH_TMP"
 # ==========================================
 # 7+) البلجنات
 # ==========================================
+step "Installing Anow Panel"
+run_safe_script "https://raw.githubusercontent.com/anow2008/anow-panel/main/install.sh"
+
 step "Installing ArabicSavior"
 run_safe_script "https://raw.githubusercontent.com/fairbird/ArabicSavior/main/installer.sh"
 
@@ -251,32 +254,14 @@ run_safe_script "https://raw.githubusercontent.com/anow2008/BissPro-Smart/main/i
 step "Installing AJPanel"
 run_safe_script "https://raw.githubusercontent.com/biko-73/AjPanel/main/installer.sh"
 
+step "Configuring AJPanel Commands"
+rm -f /media/hdd/ajpanel_cmd /media/hdd/Ajpanel_Eliesatpanel/ajpanel_cmd /media/hdd/AJPanel_Back/ajpanel_cmd && wget --no-check-certificate "https://raw.githubusercontent.com/anow2008/ajpanel_cmd/refs/heads/main/ajpanel_cmd" -P /media/hdd/ && cp /media/hdd/ajpanel_cmd /media/hdd/Ajpanel_Eliesatpanel/ && cp /media/hdd/ajpanel_cmd /media/hdd/AJPanel_Back/
+
 step "Installing CiefpsettingsPanel"
 run_safe_script "https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh"
 
-step "Installing Anow Panel"
-run_safe_script "https://raw.githubusercontent.com/anow2008/anow-panel/main/install.sh"
-
-step "Installing Aglare-FHD v8.1 Skin"
-run_safe_script "https://raw.githubusercontent.com/anow2008/skin/main/skin.sh"
-
-step "Installing PremiumFHD-Blue Skin"
-run_safe_script "https://raw.githubusercontent.com/anow2008/skin/main/skins1.sh"
-
-step "Configuring AJPanel Commands"
-mkdir -p /media/hdd/Ajpanel_Eliesatpanel
-rm -f /media/hdd/ajpanel_cmd /media/hdd/Ajpanel_Eliesatpanel/ajpanel_cmd
-if dl "https://raw.githubusercontent.com/anow2008/ajpanel_cmd/refs/heads/main/ajpanel_cmd" /media/hdd/ajpanel_cmd; then
-    cp -f /media/hdd/ajpanel_cmd /media/hdd/Ajpanel_Eliesatpanel/
-fi
-
-step "Downloading AJPanel Menu Customization"
-rm -f /media/hdd/Ajpanel_Eliesatpanel/ajpanel_menu_Haitham.xml
-dl "https://gitlab.com/hmeng80/AjPanel/-/raw/main/ajpanel_menu_Haitham.xml?ref_type=heads" /media/hdd/Ajpanel_Eliesatpanel/ajpanel_menu_Haitham.xml
-
 step "Installing Ncam & Oscam EMU & Configs & SoftCam"
-run_safe_script "https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/installer.sh"
-run_safe_script "https://raw.githubusercontent.com/anow2008/cam-emu/main/oscam/3install.sh"
+wget --no-check-certificate https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/installer.sh -O - | /bin/sh
 run_safe_script "https://raw.githubusercontent.com/anow2008/conf/main/install/install.sh"
 mkdir -p /etc/tuxbox/config
 dl "https://raw.githubusercontent.com/anow2008/softcam.key/main/softcam.key" /etc/tuxbox/config/SoftCam.Key
