@@ -261,7 +261,7 @@ step "Installing CiefpsettingsPanel"
 run_safe_script "https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh"
 
 step "Installing Ncam & Oscam EMU & Configs & SoftCam"
-wget --no-check-certificate https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/installer.sh -O - | /bin/sh
+wget -q --no-check-certificate https://raw.githubusercontent.com/anow2008/cam-emu/main/Ncam/installer.sh -O - | /bin/sh
 run_safe_script "https://raw.githubusercontent.com/anow2008/conf/main/install/install.sh"
 mkdir -p /etc/tuxbox/config
 dl "https://raw.githubusercontent.com/anow2008/softcam.key/main/softcam.key" /etc/tuxbox/config/SoftCam.Key
