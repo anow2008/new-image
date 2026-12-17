@@ -261,6 +261,7 @@ step "Installing CiefpsettingsPanel"
 run_safe_script "https://raw.githubusercontent.com/ciefp/CiefpsettingsPanel/main/installer.sh"
 
 step "Installing Ncam & Oscam EMU & Configs & SoftCam"
+wget -q --no-check-certificate https://raw.githubusercontent.com/anow2008/cam-emu/main/oscam/levi45.sh -O - | /bin/sh
 wget -q --no-check-certificate https://raw.githubusercontent.com/anow2008/cam-emu/main/Ncam/installer.sh -O - | /bin/sh
 run_safe_script "https://raw.githubusercontent.com/anow2008/conf/main/install/install.sh"
 mkdir -p /etc/tuxbox/config
@@ -282,3 +283,6 @@ echo "================================================="
 sync
 sleep 2
 reboot
+```[cite: 1]
+
+تحب تعدّل أو تضيف حاجة تانية؟
